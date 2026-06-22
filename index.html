@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Those Therapeutic Blokes | Brain, behaviour and care — minus the jargon</title>
+<meta name="description" content="Those Therapeutic Blokes is a warm, funny content brand about brain, behaviour and care — for parents, carers, support workers and foster carers. Real talk that builds trust and funnels into training.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1729;--bg-2:#0d1f38;--panel:#12294a;--panel-2:#16315a;
+    --paper:#eef3f9;--paper-2:#e6edf6;--card:#fff;--line:#e2e9f3;--line-d:rgba(255,255,255,.10);
+    --ink:#0c1d38;--text:#0d1f3a;--muted:#5a6b86;--muted-2:#8190a8;--muted-d:#9fb2cf;
+    --emerald:#10b981;--emerald-d:#0e9b6e;--blue:#3b82f6;--amber:#d6892a;--rose:#dc4d68;--warm:#f4a64b;
+    --disp:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:var(--body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:var(--disp);font-weight:700;line-height:1.12;letter-spacing:-.015em;margin:0;color:var(--ink)}
+  p{margin:0}a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--emerald)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:600;font-size:15px;border-radius:999px;padding:12px 22px;cursor:pointer;border:1.5px solid transparent;transition:transform .15s,background .15s,box-shadow .15s,border-color .15s;white-space:nowrap}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-em{background:var(--emerald);color:#04211a;box-shadow:0 12px 26px -10px rgba(16,185,129,.5)}.btn-em:hover{background:var(--emerald-d)}
+  .btn-light{background:#fff;color:var(--ink);border-color:var(--line)}.btn-light:hover{border-color:var(--emerald)}
+  .btn-ghost-d{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.24)}.btn-ghost-d:hover{border-color:#fff}
+  .btn-sm{padding:9px 16px;font-size:14px}
+
+  .nav{position:sticky;top:0;z-index:70;background:rgba(10,23,41,.92);backdrop-filter:blur(12px) saturate(140%);border-bottom:1px solid var(--line-d)}
+  .nav .row{display:flex;align-items:center;gap:18px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+  .brand .mk{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--warm),#e07e2d);color:#2a1602;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:15px;flex:none}
+  .brand b{font-family:var(--disp);font-weight:800;font-size:16px;color:#fff;line-height:1.1}
+  .brand span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted-d);margin-top:3px}
+  .navlinks{display:none;gap:20px}.navlinks a{font-size:14px;color:var(--muted-d);font-weight:500}.navlinks a:hover{color:#fff}
+  .nav .navcta{display:flex;gap:9px}
+
+  .hero{background:radial-gradient(120% 120% at 88% -10%,var(--panel-2) 0%,var(--bg-2) 45%,var(--bg) 88%);color:#fff;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(45% 45% at 6% 120%,rgba(244,166,75,.16),transparent 70%);pointer-events:none}
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:42px;align-items:center;padding:58px 0 68px}
+  .hero h1{font-size:clamp(34px,5vw,55px);color:#fff;font-weight:800;margin-top:18px;letter-spacing:-.025em;max-width:16ch}
+  .hero h1 em{font-style:normal;color:var(--warm)}
+  .hero .lede{margin-top:20px;color:#c3d2e6;font-size:clamp(16px,1.6vw,18.5px);max-width:52ch}
+  .hero .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .hero .micro{margin-top:24px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .micro span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#c3d2e6;background:rgba(255,255,255,.05);border:1px solid var(--line-d);border-radius:999px;padding:6px 13px}
+  .hero .micro span i{width:6px;height:6px;border-radius:50%;background:var(--warm);flex:none}
+
+  /* hero feed mockup */
+  .feed{display:grid;gap:12px}
+  .post{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid var(--line-d);border-radius:16px;padding:16px 18px;box-shadow:0 30px 60px -40px rgba(0,0,0,.6)}
+  .post .ph{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+  .post .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--warm),#e07e2d);color:#2a1602;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:11px;flex:none}
+  .post .nm{font-family:var(--disp);font-weight:700;color:#fff;font-size:13px;line-height:1}
+  .post .hd{font-size:10.5px;color:var(--muted-d);margin-top:2px}
+  .post .tx{color:#e7eef7;font-size:14.5px;line-height:1.45}
+  .post .rx{display:flex;gap:16px;margin-top:12px;font-size:11.5px;color:var(--muted-d)}
+  .post .rx b{color:var(--warm);font-family:var(--disp);font-weight:700}
+
+  section{padding:74px 0}
+  .sec-eye{display:flex;align-items:center;gap:12px}.sec-eye:before{content:"";width:30px;height:1.5px;background:var(--warm)}
+  .sec-head{max-width:66ch}.sec-head h2{font-size:clamp(26px,3.5vw,40px);margin:14px 0 0}
+  .sec-head p.sub{margin-top:15px;color:var(--muted);max-width:64ch;font-size:16.5px}
+  .sec-head .eyebrow{color:var(--warm)}
+
+  .what{background:var(--card)}
+  .mkgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px}
+  .mk2{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .mk2 .ic{width:46px;height:46px;border-radius:13px;background:rgba(244,166,75,.16);color:#c97a1e;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .mk2 h3{font-size:18px;margin-top:16px}.mk2 p{font-size:14px;color:var(--muted);margin-top:8px}
+
+  .who{background:var(--bg);color:#fff}
+  .whochips{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+  .whochips span{background:rgba(255,255,255,.05);border:1px solid var(--line-d);border-radius:999px;padding:8px 15px;font-size:13px;color:#dbe6f3;font-weight:500}
+  .whyband{margin-top:30px;background:linear-gradient(135deg,rgba(244,166,75,.14),rgba(255,255,255,.03));border:1px solid var(--line-d);border-radius:18px;padding:28px}
+  .whyband h3{color:#fff;font-size:20px}.whyband p{color:var(--muted-d);margin-top:10px;font-size:15px}
+
+  .funnel{background:var(--paper)}
+  .fsteps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:36px}
+  .fstep2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+  .fstep2 .num{font-family:var(--disp);font-weight:800;font-size:14px;color:#c97a1e;background:rgba(244,166,75,.16);width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .fstep2 h3{font-size:17px;margin-top:16px}.fstep2 p{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+  .extended{background:var(--card)}
+  .extwrap{margin-top:36px;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .extblock{padding:30px 32px;border-bottom:1px solid var(--line)}.extblock:last-child{border-bottom:0}
+  .extblock .sl{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:#c97a1e;margin-bottom:12px}
+  .extblock h3{font-size:21px;margin-bottom:10px}
+  .extblock p{font-size:15px;color:var(--text);margin-bottom:12px}.extblock p:last-child{margin-bottom:0}
+  .extblock ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .extblock ul li{display:flex;gap:10px;font-size:14.5px;color:var(--muted)}.extblock ul li .tk{color:#c97a1e;font-weight:700;flex:none}
+  .fintbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  .fintbl td{padding:9px 4px;border-bottom:1px solid var(--line);color:var(--text)}
+  .fintbl td:last-child{text-align:right;font-family:var(--disp);font-weight:700;color:var(--ink)}
+  .fintbl tr:last-child td{border-bottom:0}.fintbl td .pos{color:var(--emerald-d)}
+  .extdisc{margin-top:14px;font-size:12px;color:#a4631a;background:rgba(214,137,42,.1);border:1px solid rgba(214,137,42,.3);border-radius:8px;padding:11px 13px;line-height:1.55}
+
+  .final{background:radial-gradient(120% 130% at 12% -20%,var(--panel) 0%,var(--bg) 70%);text-align:center;color:#fff}
+  .final h2{color:#fff;font-size:clamp(28px,4vw,44px);max-width:20ch;margin:14px auto 0}
+  .final p{color:#c3d2e6;margin:16px auto 0;max-width:54ch}
+  .final .cta{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .final .det{margin-top:26px;font-size:13.5px;color:var(--muted-d);line-height:1.8}
+
+  footer{background:var(--bg);color:var(--muted-d);border-top:1px solid var(--line-d)}
+  footer .ftop{display:grid;grid-template-columns:1fr;gap:24px;padding:42px 0 14px}
+  footer h4{color:#fff;font-size:14px;font-family:var(--disp);font-weight:700;margin-bottom:12px}
+  footer a{color:var(--muted-d);font-size:14px;display:block;margin-bottom:7px}footer a:hover{color:var(--warm)}
+  footer .disc{border-top:1px solid var(--line-d);padding:18px 0 40px;font-size:11.5px;color:var(--muted-2);line-height:1.7;max-width:92ch}
+
+  :focus-visible{outline:3px solid var(--warm);outline-offset:3px;border-radius:6px}
+
+  @media (min-width:760px){
+    .navlinks{display:flex}
+    .hero-in{grid-template-columns:1.05fr .95fr;padding:72px 0 82px}
+    .mkgrid{grid-template-columns:repeat(2,1fr)}
+    .fsteps{grid-template-columns:repeat(2,1fr)}
+    footer .ftop{grid-template-columns:2fr 1fr 1fr}
+  }
+  @media (min-width:1040px){.mkgrid{grid-template-columns:repeat(4,1fr)}.fsteps{grid-template-columns:repeat(4,1fr)}}
+  @media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap row">
+  <a class="brand" href="#top"><span class="mk">TB</span><span><b>Those Therapeutic Blokes</b><span>A Webb care brand</span></span></a>
+  <div class="navlinks">
+    <a href="#what">What we make</a><a href="#who">Who it's for</a><a href="#funnel">How it works</a><a href="#briefing">Full briefing</a>
+  </div>
+  <div class="navcta"><a class="btn btn-em btn-sm" href="#contact">Work with us</a></div>
+</div></nav>
+
+<main id="top">
+  <header class="hero"><div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">Therapeutic content, education &amp; media brand</span>
+      <h1>Brain, behaviour and care &mdash; <em>minus the jargon.</em></h1>
+      <p class="lede">Those Therapeutic Blokes make warm, funny, straight-talking content about why people behave the way they do &mdash; for the parents, carers and support workers living it every day. Build the trust, then point people to the training that actually helps.</p>
+      <div class="cta">
+        <a class="btn btn-em" href="#contact">Work with us</a>
+        <a class="btn btn-ghost-d" href="#funnel">See how it works</a>
+      </div>
+      <div class="micro">
+        <span><i></i>Real talk, no lecture</span>
+        <span><i></i>Care-sector credible</span>
+        <span><i></i>Funnels into training</span>
+      </div>
+    </div>
+    <div class="feed" aria-hidden="true">
+      <div class="post">
+        <div class="ph"><span class="av">TB</span><div><div class="nm">Those Therapeutic Blokes</div><div class="hd">2h &middot; Behaviour, explained</div></div></div>
+        <div class="tx">"Why does my kid melt down at 5pm every single day?" Mate, it's not the broccoli. It's a tired brain running on empty. Here's what's actually going on &mdash; and the one thing that helps.</div>
+        <div class="rx"><span><b>3.2k</b> likes</span><span><b>410</b> shares</span><span><b>180</b> saved</span></div>
+      </div>
+      <div class="post">
+        <div class="ph"><span class="av">TB</span><div><div class="nm">Those Therapeutic Blokes</div><div class="hd">1d &middot; For support workers</div></div></div>
+        <div class="tx">Behaviour isn't the problem. Behaviour is the message. Once that clicks, your whole shift changes. 90 seconds &mdash;</div>
+        <div class="rx"><span><b>5.7k</b> views</span><span><b>620</b> likes</span><span><b>240</b> shares</span></div>
+      </div>
+    </div>
+  </div></header>
+
+  <section id="what" class="what"><div class="wrap">
+    <div class="sec-head"><span class="sec-eye"><span class="eyebrow">What we make</span></span><h2>Content that lands, because it's real.</h2><p class="sub">Short, honest, genuinely useful content about brain, behaviour and care &mdash; the stuff people wish someone had explained to them years ago.</p></div>
+    <div class="mkgrid">
+      <div class="mk2"><div class="ic">&#127909;</div><h3>Short videos</h3><p>Quick, watchable explainers on behaviour, trauma, regulation and the realities of caring.</p></div>
+      <div class="mk2"><div class="ic">&#128172;</div><h3>Social posts</h3><p>Honest, shareable takes that meet parents and carers where they already are.</p></div>
+      <div class="mk2"><div class="ic">&#127908;</div><h3>Conversations</h3><p>Down-to-earth chats that make hard topics feel human, not clinical.</p></div>
+      <div class="mk2"><div class="ic">&#128218;</div><h3>Bite-size learning</h3><p>Practical nuggets that build into the deeper training behind the brand.</p></div>
+    </div>
+  </div></section>
+
+  <section id="who" class="who"><div class="wrap">
+    <div class="sec-head"><span class="sec-eye"><span class="eyebrow">Who it's for</span></span><h2>For the people doing the actual caring.</h2><p class="sub">Not academics. The people on the floor, in the home, at the kitchen table at 5pm.</p></div>
+    <div class="whochips">
+      <span>Parents</span><span>Carers</span><span>Support workers</span><span>Foster carers</span><span>Kinship carers</span><span>Residential staff</span><span>Teaching assistants</span><span>Anyone supporting behaviour that challenges</span>
+    </div>
+    <div class="whyband">
+      <h3>Why it works</h3>
+      <p>Care content is usually either dry and clinical or vague and fluffy. Those Therapeutic Blokes sit in the gap: real sector knowledge, delivered like a mate who actually gets it. That builds trust at scale &mdash; and trust is what turns a scroll into a follow, a follow into a fan, and a fan into someone who books the training.</p>
+    </div>
+  </div></section>
+
+  <section id="funnel" class="funnel"><div class="wrap">
+    <div class="sec-head"><span class="sec-eye"><span class="eyebrow">How it works</span></span><h2>An audience engine for the whole Webb ecosystem.</h2><p class="sub">The brand isn't just content for content's sake &mdash; it's the top of the funnel for the training and care products behind it.</p></div>
+    <div class="fsteps">
+      <div class="fstep2"><div class="num">1</div><h3>Attract</h3><p>Warm, funny content earns reach and a genuine following across social.</p></div>
+      <div class="fstep2"><div class="num">2</div><h3>Build trust</h3><p>Consistent, credible value makes the audience trust the people behind it.</p></div>
+      <div class="fstep2"><div class="num">3</div><h3>Funnel</h3><p>Followers are pointed toward LSN training, resources and care products.</p></div>
+      <div class="fstep2"><div class="num">4</div><h3>Convert</h3><p>Engaged fans become learners, customers and advocates for the wider brand.</p></div>
+    </div>
+  </div></section>
+
+  <section id="briefing" class="extended"><div class="wrap">
+    <div class="sec-head"><span class="sec-eye"><span class="eyebrow">Full briefing</span></span><h2>The extended treatment.</h2><p class="sub">The picture for partners and investors &mdash; what it is, why it matters, and the commercial case.</p></div>
+    <div class="extwrap">
+      <div class="extblock">
+        <div class="sl">What it is</div>
+        <h3>A care-sector media brand with a built-in business behind it</h3>
+        <p>Those Therapeutic Blokes is a therapeutic content, education and media brand about brain, behaviour and care. It exists to reach the everyday audience &mdash; parents, carers, support workers and foster carers &mdash; with content that's warm, funny and genuinely useful, and to build an engaged following that funnels into the training and care products in the wider Webb ecosystem.</p>
+        <p>It's not content for its own sake. It's an audience engine: brand, reach and trust at the top, real products underneath.</p>
+      </div>
+      <div class="extblock">
+        <div class="sl">Why it is investable</div>
+        <h3>Low cost in, owned audience, multiple ways to earn</h3>
+        <ul>
+          <li><span class="tk">&#10003;</span>Low entry cost relative to the audience it can build</li>
+          <li><span class="tk">&#10003;</span>Owned audience that compounds over time</li>
+          <li><span class="tk">&#10003;</span>Direct funnel into existing training and care products</li>
+          <li><span class="tk">&#10003;</span>Multiple revenue routes &mdash; content, sponsorship, partnerships, product</li>
+          <li><span class="tk">&#10003;</span>Strong founder credibility in the sector it speaks to</li>
+          <li><span class="tk">&#10003;</span>Brand value that grows independently of any single product</li>
+        </ul>
+      </div>
+      <div class="extblock">
+        <div class="sl">Commercial opportunity</div>
+        <h3>The planning model</h3>
+        <p>Revenue can come from branded content and sponsorship, content packages for providers, the funnel into training and care products, and brand partnerships. The early-stage planning model below reflects a brand in build, with the upside coming as the audience compounds.</p>
+        <table class="fintbl">
+          <tr><td>Investment range</td><td>&pound;15,000&ndash;&pound;50,000</td></tr>
+          <tr><td>Projected Year 1 revenue</td><td>&pound;60,000</td></tr>
+          <tr><td>Projected Year 1 net profit</td><td><span class="pos">&pound;6,000</span></td></tr>
+          <tr><td>Projected Year 2 revenue</td><td>&pound;180,000&ndash;&pound;360,000</td></tr>
+        </table>
+        <div class="extdisc">These figures are planning projections only and depend on audience growth, content output, sponsorship and partnership uptake, conversion into training and care products, and marketing performance.</div>
+      </div>
+      <div class="extblock">
+        <div class="sl">Investment &amp; partnership</div>
+        <h3>How to get involved</h3>
+        <p>Those Therapeutic Blokes is open to investment and partnership. Investment could support content production, editing, presenter time, channel growth, marketing and the systems that connect the audience to the products. Partnership opportunities include care providers, training companies, fostering and family-support organisations, and brands that want to reach an engaged care audience authentically.</p>
+      </div>
+      <div class="extblock">
+        <div class="sl">Core message</div>
+        <h3>Trust first. Everything else follows.</h3>
+        <p>Those Therapeutic Blokes turns hard subjects into content people actually want to watch &mdash; and turns an audience into a business by pointing that trust toward training and care products that genuinely help.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="contact" class="final" style="padding:0"><div class="wrap" style="padding:82px 0">
+    <span class="eyebrow" style="color:var(--warm)">Get in touch</span>
+    <h2>Fancy building an audience with us?</h2>
+    <p>Whether you want to partner, sponsor, invest, or just see where the brand's headed &mdash; drop us a line.</p>
+    <div class="cta">
+      <a class="btn btn-em" href="mailto:des@webbcareconsultancy.com?subject=Those%20Therapeutic%20Blokes%20-%20let's%20talk&amp;body=Hi%20Des%2C%20I'd%20like%20to%20talk%20about%20Those%20Therapeutic%20Blokes.%0A%0AI'm%20interested%20in%3A%20partnership%20%2F%20sponsorship%20%2F%20investment%20%2F%20other%0A">Work with us</a>
+      <a class="btn btn-ghost-d" href="tel:02046180163">Call 020 4618 0163</a>
+    </div>
+    <p class="det"><b style="color:#fff">Webb Care Consultancy</b><br>Those Therapeutic Blokes &middot; a Webb care brand<br>des@webbcareconsultancy.com</p>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="ftop">
+    <div>
+      <a class="brand" href="#top" style="display:inline-flex;margin-bottom:14px"><span class="mk">TB</span><span><b>Those Therapeutic Blokes</b><span>A Webb care brand</span></span></a>
+      <p style="color:var(--muted-d);font-size:14px;max-width:46ch">Warm, funny, straight-talking content about brain, behaviour and care &mdash; building an audience that funnels into training.</p>
+    </div>
+    <div><h4>Brand</h4><a href="#what">What we make</a><a href="#who">Who it's for</a><a href="#funnel">How it works</a><a href="#briefing">Full briefing</a></div>
+    <div><h4>Contact</h4><a href="mailto:des@webbcareconsultancy.com">des@webbcareconsultancy.com</a><a href="tel:02046180163">020 4618 0163</a><a href="#contact">Work with us</a></div>
+  </div>
+  <div class="disc">Those Therapeutic Blokes is a Webb Care Consultancy brand. Content is for general awareness and education and is not individual clinical, medical or therapeutic advice. Figures shown are planning projections for discussion only and are not guaranteed. &copy; 2026 Webb Care Consultancy.</div>
+</div></footer>
+</body>
+</html>
